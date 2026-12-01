@@ -1,0 +1,11 @@
+name: Check the four bisect verdicts
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git --version && python3 --version
+      - run: python3 lab.py
